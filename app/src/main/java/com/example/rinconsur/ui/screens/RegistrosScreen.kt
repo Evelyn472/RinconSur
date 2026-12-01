@@ -1,6 +1,7 @@
 
 package com.example.rinconsur.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,11 +29,14 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.rinconsur.data.local.movimiento.MovimientoEntity
 import com.example.rinconsur.viewmodel.MovimientoViewModel
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -47,6 +51,8 @@ fun RegistrosScreen(
     onVolverClick: () -> Unit
 ) {
     val movimientos by movimientoViewModel.movimientos.collectAsState()
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     Scaffold(
         topBar = {
@@ -56,10 +62,25 @@ fun RegistrosScreen(
                     TextButton(onClick = onVolverClick) {
                         Text("Volver")
                     }
+                },
+                actions = {
+                    TextButton(
+                        onClick = {
+                            movimientoViewModel.sincronizarMovimientos()
+                            Toast.makeText(
+                                context,
+                                "Sincronización iniciada",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    ) {
+                        Text("Sincronizar")
+                    }
                 }
             )
         }
     ) { innerPadding ->
+
         if (movimientos.isEmpty()) {
             Column(
                 modifier = Modifier
@@ -84,8 +105,42 @@ fun RegistrosScreen(
                 ) { movimiento ->
                     TarjetaMovimiento(
                         movimiento = movimiento,
-                        onActualizar = { movimientoViewModel.actualizarMovimiento(it) },
-                        onEliminar = { movimientoViewModel.eliminarMovimiento(it) }
+                        onActualizar = {
+                            scope.launch {
+                                try {
+                                    movimientoViewModel.actualizarMovimientoCompleto(it)
+                                    Toast.makeText(
+                                        context,
+                                        "Cambios guardados en MySQL y Room",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                } catch (e: Exception) {
+                                    Toast.makeText(
+                                        context,
+                                        "Error al actualizar: ${e.message}",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            }
+                        },
+                        onEliminar = {
+                            scope.launch {
+                                try {
+                                    movimientoViewModel.eliminarMovimientoCompleto(it)
+                                    Toast.makeText(
+                                        context,
+                                        "Registro eliminado de MySQL y Room",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                } catch (e: Exception) {
+                                    Toast.makeText(
+                                        context,
+                                        "Error al eliminar: ${e.message}",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            }
+                        }
                     )
                 }
             }
@@ -107,6 +162,8 @@ private fun TarjetaMovimiento(
         Locale.getDefault()
     ).format(Date(movimiento.fechaHora))
 
+    val numeroVisita = movimiento.idServidor ?: movimiento.id
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -117,7 +174,7 @@ private fun TarjetaMovimiento(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text("Visita N° ${movimiento.id}")
+            Text("Visita N° $numeroVisita")
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Card(
@@ -229,9 +286,11 @@ private fun DialogoEditarMovimiento(
         mutableIntStateOf(movimiento.acompanantes)
     }
 
+    val numeroVisita = movimiento.idServidor ?: movimiento.id
+
     AlertDialog(
         onDismissRequest = onCerrar,
-        title = { Text("Editar visita N° ${movimiento.id}") },
+        title = { Text("Editar visita N° $numeroVisita") },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),

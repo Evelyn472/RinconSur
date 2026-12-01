@@ -32,6 +32,8 @@ fun HomeScreen(
     onRegistrarClick: () -> Unit,
     onRegistrosClick: () -> Unit,
     onResumenClick: () -> Unit,
+    onConexionBackendClick: () -> Unit,
+    onPostsClick: () -> Unit,
     onAdministrarUsuariosClick: () -> Unit,
     onCrearTrabajadorClick: () -> Unit,
     onCerrarSesionClick: () -> Unit,
@@ -41,11 +43,15 @@ fun HomeScreen(
     val esAdministrador = usuarioViewModel.esAdministrador()
 
     val fotoPath = remember(nombreUsuario) {
-        if (nombreUsuario.isNotBlank()) usuarioViewModel.obtenerFotoUsuario(nombreUsuario) else null
+        if (nombreUsuario.isNotBlank())
+            usuarioViewModel.obtenerFotoUsuario(nombreUsuario)
+        else null
     }
 
     val fotoBitmap = remember(fotoPath) {
-        fotoPath?.let { BitmapFactory.decodeFile(it)?.asImageBitmap() }
+        fotoPath?.let {
+            BitmapFactory.decodeFile(it)?.asImageBitmap()
+        }
     }
 
     Scaffold(
@@ -76,6 +82,7 @@ fun HomeScreen(
             }
         }
     ) { innerPadding ->
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -85,6 +92,7 @@ fun HomeScreen(
                 .padding(20.dp),
             verticalArrangement = Arrangement.Center
         ) {
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -94,7 +102,9 @@ fun HomeScreen(
                     Image(
                         bitmap = fotoBitmap,
                         contentDescription = "Fotografía del usuario",
-                        modifier = Modifier.size(64.dp).clip(CircleShape)
+                        modifier = Modifier
+                            .size(64.dp)
+                            .clip(CircleShape)
                     )
                 } else {
                     Box(
@@ -141,17 +151,58 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            TarjetaMenu("Registrar movimiento", VerdeClaro, VerdeRincon, onRegistrarClick)
+            TarjetaMenu(
+                "Registrar movimiento",
+                VerdeClaro,
+                VerdeRincon,
+                onRegistrarClick
+            )
+
             Spacer(modifier = Modifier.height(14.dp))
 
-            TarjetaMenu("Ver registros", Color(0xFFE5EFFF), AzulRegistros, onRegistrosClick)
+            TarjetaMenu(
+                "Ver registros",
+                Color(0xFFE5EFFF),
+                AzulRegistros,
+                onRegistrosClick
+            )
+
             Spacer(modifier = Modifier.height(14.dp))
 
-            TarjetaMenu("Resumen", Color(0xFFFFF2D5), AmarilloResumen, onResumenClick)
+            TarjetaMenu(
+                "Resumen",
+                Color(0xFFFFF2D5),
+                AmarilloResumen,
+                onResumenClick
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            TarjetaMenu(
+                "Probar conexión con el servidor",
+                Color(0xFFE8E5FF),
+                Color(0xFF5946A5),
+                onConexionBackendClick
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            TarjetaMenu(
+                "Consultar API externa",
+                Color(0xFFE0F2F1),
+                Color(0xFF00796B),
+                onPostsClick
+            )
 
             if (esAdministrador) {
                 Spacer(modifier = Modifier.height(24.dp))
-                Text("Administración", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+
+                Text(
+                    "Administración",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
                 Spacer(modifier = Modifier.height(14.dp))
 
                 TarjetaMenu(
@@ -194,12 +245,16 @@ private fun TarjetaMenu(
 ) {
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().height(88.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(88.dp),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = colorFondo)
     ) {
         Row(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 20.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -209,6 +264,7 @@ private fun TarjetaMenu(
                 fontWeight = FontWeight.Bold,
                 color = colorTexto
             )
+
             Text("›", fontSize = 32.sp, color = colorTexto)
         }
     }

@@ -13,22 +13,6 @@ class UsuarioViewModel(application: Application) : AndroidViewModel(application)
     var usuarioActual = ""
     var rolActual = ""
 
-    private fun validarUsuario(nombre: String): String? {
-        if (nombre.isBlank()) return "Ingresa un nombre de usuario"
-        if (nombre.length < 4) return "El usuario debe tener al menos 4 caracteres"
-        if (!nombre.matches(Regex("^[a-zA-Z0-9_.]+$"))) {
-            return "Usa solo letras, números, punto o guion bajo"
-        }
-        return null
-    }
-
-    private fun validarContraseña(contraseña: String): String? {
-        if (!contraseña.matches(Regex("^[0-9]{4}$"))) {
-            return "La contraseña debe tener exactamente 4 números"
-        }
-        return null
-    }
-
     fun registrarUsuario(
         nombreUsuario: String,
         contraseña: String,
@@ -43,7 +27,9 @@ class UsuarioViewModel(application: Application) : AndroidViewModel(application)
         confirmarContraseña: String,
         codigo: String
     ): String {
-        if (codigo != "RINCON2026") return "Código de autorización incorrecto"
+        if (codigo.trim().uppercase() != "RINCON2026") {
+            return "Código de autorización incorrecto"
+        }
         return registrarCuenta(nombreUsuario, contraseña, confirmarContraseña, "administrador")
     }
 
@@ -55,8 +41,8 @@ class UsuarioViewModel(application: Application) : AndroidViewModel(application)
     ): String {
         val nombre = nombreUsuario.trim()
 
-        validarUsuario(nombre)?.let { return it }
-        validarContraseña(contraseña)?.let { return it }
+        UsuarioValidator.validarUsuario(nombre)?.let { return it }
+        UsuarioValidator.validarContraseña(contraseña)?.let { return it }
 
         if (contraseña != confirmarContraseña) {
             return "Las contraseñas no coinciden"

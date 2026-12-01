@@ -17,18 +17,23 @@ class MovimientoRepository(
         return movimientoDao.obtenerPorId(id)
     }
 
-    // CREATE: insertar registro
+    // CREATE: insertar un registro
     suspend fun insertar(movimiento: MovimientoEntity): Long {
         return movimientoDao.insertar(movimiento)
     }
 
-    // UPDATE: actualizar registro
+    // UPDATE: actualizar un registro
     suspend fun actualizar(movimiento: MovimientoEntity) {
         movimientoDao.actualizar(movimiento)
     }
 
-    // DELETE: eliminar registro
+    // DELETE: eliminar un registro
     suspend fun eliminar(movimiento: MovimientoEntity) {
         movimientoDao.eliminar(movimiento)
+    }
+
+    // SINCRONIZACIÓN: reemplazar registros locales
+    suspend fun reemplazarTodos(movimientos: List<MovimientoEntity>) {
+        movimientoDao.reemplazarTodos(movimientos)
     }
 }

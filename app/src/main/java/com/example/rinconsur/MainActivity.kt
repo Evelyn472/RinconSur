@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+
 import com.example.rinconsur.ui.screens.AdministrarUsuariosScreen
 import com.example.rinconsur.ui.screens.ConfirmacionScreen
 import com.example.rinconsur.ui.screens.HomeScreen
@@ -27,8 +28,12 @@ import com.example.rinconsur.ui.screens.RegistroScreen
 import com.example.rinconsur.ui.screens.RegistroUsuarioScreen
 import com.example.rinconsur.ui.screens.RegistrosScreen
 import com.example.rinconsur.ui.screens.ResumenScreen
+import com.example.rinconsur.ui.screens.ConexionBackendScreen
+import com.example.rinconsur.ui.screens.PostScreen
+
 import com.example.rinconsur.viewmodel.MovimientoViewModel
 import com.example.rinconsur.viewmodel.UsuarioViewModel
+import com.example.rinconsur.viewmodel.PostViewModel
 
 class MainActivity : ComponentActivity() {
 
@@ -39,6 +44,7 @@ class MainActivity : ComponentActivity() {
             val navController = rememberNavController()
             val usuarioViewModel: UsuarioViewModel = viewModel()
             val movimientoViewModel: MovimientoViewModel = viewModel()
+            val postViewModel: PostViewModel = viewModel()
 
             MaterialTheme {
                 Surface {
@@ -120,6 +126,12 @@ class MainActivity : ComponentActivity() {
                                 onResumenClick = {
                                     navController.navigate("resumen")
                                 },
+                                onConexionBackendClick = {
+                                    navController.navigate("conexionBackend")
+                                },
+                                onPostsClick = {
+                                    navController.navigate("posts")
+                                },
                                 onAdministrarUsuariosClick = {
                                     if (usuarioViewModel.esAdministrador()) {
                                         navController.navigate("administrarUsuarios")
@@ -140,6 +152,18 @@ class MainActivity : ComponentActivity() {
                                     }
                                 },
                                 usuarioViewModel = usuarioViewModel
+                            )
+                        }
+
+                        composable("conexionBackend") {
+                            ConexionBackendScreen(
+                                movimientoViewModel = movimientoViewModel
+                            )
+                        }
+
+                        composable("posts") {
+                            PostScreen(
+                                postViewModel = postViewModel
                             )
                         }
 

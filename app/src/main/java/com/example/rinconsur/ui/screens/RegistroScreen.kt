@@ -69,14 +69,8 @@ fun RegistroScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text(
-                            "CENTRO COMERCIAL",
-                            fontSize = 10.sp
-                        )
-                        Text(
-                            "RINCÓN SUR",
-                            fontWeight = FontWeight.Bold
-                        )
+                        Text("CENTRO COMERCIAL", fontSize = 10.sp)
+                        Text("RINCÓN SUR", fontWeight = FontWeight.Bold)
                     }
                 }
             )
@@ -105,10 +99,7 @@ fun RegistroScreen(
                 )
             }
 
-            Text(
-                "1. Movimientos y accesos",
-                fontWeight = FontWeight.Bold
-            )
+            Text("1. Movimientos y accesos", fontWeight = FontWeight.Bold)
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -334,12 +325,14 @@ fun RegistroScreen(
 
                         scope.launch {
                             try {
-                                movimientoViewModel.guardarMovimiento(nuevoMovimiento)
+                                movimientoViewModel.guardarMovimientoCompleto(
+                                    nuevoMovimiento
+                                )
 
                                 Toast.makeText(
                                     context,
-                                    "Movimiento guardado correctamente",
-                                    Toast.LENGTH_SHORT
+                                    "Movimiento guardado correctamente en el servidor y en el teléfono",
+                                    Toast.LENGTH_LONG
                                 ).show()
 
                                 onGuardarClick()
@@ -347,7 +340,7 @@ fun RegistroScreen(
                             } catch (e: Exception) {
                                 Toast.makeText(
                                     context,
-                                    "Error al guardar el movimiento: ${e.message}",
+                                    "Error al guardar: ${e.message}",
                                     Toast.LENGTH_LONG
                                 ).show()
                             }

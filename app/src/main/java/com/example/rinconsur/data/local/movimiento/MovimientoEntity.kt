@@ -8,6 +8,9 @@ import androidx.room.PrimaryKey
 data class MovimientoEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+
+    val idServidor: Int? = null,
+
     val accesoEntrada: Int,
     val accesoSalida: Int,
     val sexo: String,
