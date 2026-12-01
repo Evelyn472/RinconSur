@@ -6,6 +6,8 @@
 
 Rincón Sur es una aplicación Android desarrollada para registrar, consultar y administrar los movimientos de entrada y salida de visitantes de un centro comercial.
 
+El proyecto permite gestionar información de los visitantes, almacenar movimientos localmente y comunicarse con un backend propio para administrar los registros.
+
 ## Funcionalidades
 
 - Inicio de sesión y registro de usuarios.
@@ -18,10 +20,12 @@ Rincón Sur es una aplicación Android desarrollada para registrar, consultar y 
 - Almacenamiento local de información mediante Room Database.
 - Registro automático de fecha y hora.
 - Comunicación con un backend propio mediante Retrofit.
+- Operaciones CRUD para la gestión de movimientos.
 - Consulta de información desde una API externa.
 
 ## Tecnologías utilizadas
 
+### Aplicación móvil
 - Kotlin
 - Android Studio
 - Jetpack Compose
@@ -30,38 +34,50 @@ Rincón Sur es una aplicación Android desarrollada para registrar, consultar y 
 - ViewModel
 - Retrofit
 - Gson
-- Spring Boot
+
+### Backend
 - Java
-- MySQL
+- Spring Boot
+- Spring Data JPA
 - Maven
-- Git y GitHub
+- MySQL
+
+### Control de versiones
+- Git
+- GitHub
 
 ## Arquitectura y almacenamiento
 
-La aplicación utiliza Room Database para almacenar localmente los movimientos.
+La aplicación utiliza Room Database para almacenar localmente los movimientos registrados.
 
-Además, se conecta con un backend desarrollado en Spring Boot, que permite gestionar los movimientos mediante operaciones CRUD y almacenar la información en MySQL.
+Además, se conecta con un backend desarrollado en Spring Boot mediante Retrofit. Este backend permite realizar operaciones de creación, consulta, actualización y eliminación de movimientos, almacenando la información en una base de datos MySQL.
 
-### Repositorio del backend
+## Repositorios
+
+**Repositorio de la aplicación Android:**
+
+https://github.com/Evelyn472/RinconSur
+
+**Repositorio del backend:**
 
 https://github.com/Evelyn472/backend-rincon-sur
 
-### Base de datos
+## Backend y base de datos
 
-- Motor: MySQL
-- Base de datos: `rincon_sur_backend`
-- Puerto: `3306`
+- Framework: Spring Boot.
+- Base de datos: MySQL.
+- Nombre de la base de datos: `rincon_sur_backend`.
+- Puerto: `3306`.
+- Puerto del backend: `8080`.
 
-## Endpoints del backend
+### URL de conexión
 
-Base URL para el emulador Android:
+Para ejecutar la aplicación desde un emulador Android, se utiliza:
 
 `http://10.0.2.2:8080/`
 
-| Método | Endpoint | Descripción |
-|---|---|---|
-| GET | `/api/movimientos` | Obtener todos los movimientos |
-| GET | `/api/movimientos/{id}` | Obtener un movimiento por ID |
-| POST | `/api/movimientos` | Registrar un movimiento |
-| PUT | `/api/movimientos/{id}` | Actualizar un movimiento |
-| DELETE | `/api/movimientos/{
+Esta dirección permite que el emulador se comunique con el backend ejecutado en el computador anfitrión.
+
+## Endpoints del backend
+
+Base URL: `http://10.0.2.2:808
