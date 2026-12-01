@@ -4,7 +4,7 @@
 
 ## Descripción
 
-Rincón Sur es una aplicación Android desarrollada para registrar y consultar los movimientos de entrada y salida de visitantes de un centro comercial.
+Rincón Sur es una aplicación Android desarrollada para registrar, consultar y administrar los movimientos de entrada y salida de visitantes de un centro comercial.
 
 ## Funcionalidades
 
@@ -15,8 +15,10 @@ Rincón Sur es una aplicación Android desarrollada para registrar y consultar l
 - Registro de cantidad de acompañantes.
 - Consulta de movimientos registrados.
 - Edición y eliminación de movimientos.
-- Almacenamiento local de información.
+- Almacenamiento local de información mediante Room Database.
 - Registro automático de fecha y hora.
+- Comunicación con un backend propio mediante Retrofit.
+- Consulta de información desde una API externa.
 
 ## Tecnologías utilizadas
 
@@ -26,31 +28,40 @@ Rincón Sur es una aplicación Android desarrollada para registrar y consultar l
 - Material Design 3
 - Room Database
 - ViewModel
+- Retrofit
+- Gson
+- Spring Boot
+- Java
+- MySQL
+- Maven
 - Git y GitHub
 
-## Almacenamiento
+## Arquitectura y almacenamiento
 
-La aplicación utiliza Room Database para almacenar localmente los movimientos registrados.
+La aplicación utiliza Room Database para almacenar localmente los movimientos.
 
-## Integrantes
+Además, se conecta con un backend desarrollado en Spring Boot, que permite gestionar los movimientos mediante operaciones CRUD y almacenar la información en MySQL.
 
-- Evelyn Mora
-- Rodrigo Flores
+### Repositorio del backend
 
-## Repositorio
+https://github.com/Evelyn472/backend-rincon-sur
 
-https://github.com/Evelyn472/RinconSur
+### Base de datos
 
-## Asignatura
+- Motor: MySQL
+- Base de datos: `rincon_sur_backend`
+- Puerto: `3306`
 
-DSY1105 – Desarrollo de Aplicaciones Móviles
+## Endpoints del backend
 
-Proyecto académico desarrollado en Duoc UC.
+Base URL para el emulador Android:
 
-## Cómo ejecutar el proyecto
+`http://10.0.2.2:8080/`
 
-1. Clonar el repositorio desde GitHub.
-2. Abrir el proyecto en Android Studio.
-3. Esperar a que finalice la sincronización de Gradle.
-4. Iniciar un emulador Android o conectar un dispositivo.
-5. Presionar Run para ejecutar la aplicación.
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | `/api/movimientos` | Obtener todos los movimientos |
+| GET | `/api/movimientos/{id}` | Obtener un movimiento por ID |
+| POST | `/api/movimientos` | Registrar un movimiento |
+| PUT | `/api/movimientos/{id}` | Actualizar un movimiento |
+| DELETE | `/api/movimientos/{
